@@ -1,0 +1,23 @@
+:root {
+  /* Colors */
+  --color-forest-ink: #1e2f29;
+  --color-forest-primary: #20372f;
+  --color-vine: #6d3238;
+  --color-error: #d80a1f;
+  --color-black: #171d1b;
+  --color-white: #fcfaf6;
+  --color-gold: #d6c39d;
+  --color-paper: #f7f4ee;
+
+  /* Semantic colors */
+  --color-background: var(--color-paper);
+  --color-text: var(--color-black);
+  --color-primary: var(--color-forest-primary);
+  --color-accent: var(--color-vine);
+
+  /* Font families */
+  --font-manrope: "Manrope", sans-serif;
+  --font-inter: "Inter", sans-serif;
+  --font-playfair: "Playfair Display", serif;
+  --font-fraunces: "Fraunces", serif;
+}
