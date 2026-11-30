@@ -8,6 +8,21 @@ body {
   font-family: var(--font-manrope);
   color: var(--color-text);
   background-color: var(--color-background);
+  position: relative;
+  isolation: isolate;
+}
+
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background-image: url("../assets/images/textures/paper-texture.webp");
+  background-repeat: repeat;
+  background-size: 1024px 1024px;
+  opacity: 0.13;
 }
 
 #root {
