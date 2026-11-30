@@ -20,4 +20,60 @@
   --font-inter: "Inter", sans-serif;
   --font-playfair: "Playfair Display", serif;
   --font-fraunces: "Fraunces", serif;
+
+  /* Font weights */
+  --fw-light: 300;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --fw-black: 900;
+
+  /* Body typography */
+  --fs-body-large: 25px;
+  --fs-body-default: 20px;
+  --fs-body-small: 18px;
+  --fs-body-medium: 16px;
+
+  /* Heading typography */
+  --fs-heading-h1: 47px;
+  --fs-heading-h2: 49px;
+  --fs-heading-projects: 63px;
+  --fs-heading-about: 60px;
+
+  /* Form typography */
+  --fs-label: 22px;
+  --fs-hint: 14px;
+  --fs-input: 14px;
+  --fs-chip: 16px;
+
+  /* Button typography */
+  --fs-button: 22px;
+  --fs-button-small: 14px;
+
+  /* Layout */
+  --container-max-width: 1440px;
+  --container-padding: 16px;
+}
+
+/* Tablet */
+@media (min-width: 768px) {
+  :root {
+    --container-padding: 32px;
+  }
+}
+
+/* Desktop */
+@media (min-width: 1440px) {
+  :root {
+    --container-padding: 64px;
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --fs-heading-h1: 32px;
+    --fs-heading-about: 38px;
+    --fs-label: 21px;
+  }
 }
