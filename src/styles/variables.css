@@ -10,6 +10,7 @@
   --color-paper: #f7f4ee;
 
   /* Semantic colors */
+  --color-text-pure-black: #000000;
   --color-background: var(--color-paper);
   --color-text: var(--color-black);
   --color-primary: var(--color-forest-primary);
@@ -81,6 +82,6 @@
 /* Interpolate the outer spacing from tablet to desktop. */
 @media (min-width: 1024px) {
   :root {
-    --container-padding: clamp(32px, calc(7.692308vw - 46.769231px), 64px);
+    --container-padding: clamp(32px, calc(32px + (100vw - 1024px) / 13), 64px);
   }
 }

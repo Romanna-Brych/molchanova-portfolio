@@ -7,6 +7,7 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
+  position: relative;
   padding-block: 16px;
 }
 
@@ -17,12 +18,15 @@
   font-size: 32px;
   font-weight: var(--fw-regular);
   line-height: normal;
-  color: var(--color-black);
+  color: var(--color-text-pure-black);
 }
 
 /* Mobile menu button */
 
 .menuButton {
+  position: absolute;
+  top: 13.5px;
+  right: calc(var(--container-padding) - 6px);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -31,13 +35,17 @@
   color: var(--color-forest-ink);
 }
 
+.menuButton[aria-expanded="true"] {
+  color: var(--color-text-pure-black);
+}
+
 /* Navigation */
 
 .navigation {
   display: none;
   flex-direction: column;
   width: 100%;
-  gap: 24px;
+  gap: 20px;
   padding-top: 16px;
 }
 
@@ -57,7 +65,7 @@
   font-size: var(--fs-nav-link);
   font-weight: var(--fw-regular);
   line-height: normal;
-  color: #000;
+  color: var(--color-text-pure-black);
   transition: color var(--transition-duration) var(--transition-easing);
 }
 
@@ -97,14 +105,14 @@
     flex-direction: row;
     align-items: center;
     width: auto;
-    gap: 26px;
+    gap: 27.5px;
     padding-top: 0;
   }
 
   .navList {
     flex-direction: row;
     align-items: center;
-    gap: 26px;
+    gap: 27.5px;
   }
 
   .navLink,
@@ -116,7 +124,18 @@
 /* Desktop */
 
 @media (min-width: 1440px) {
+  .container {
+    min-height: 99px;
+    padding-block: 25px 18px;
+  }
+
+  .logo {
+    align-self: flex-start;
+    margin-block-start: 1px;
+  }
+
   .navigation {
+    margin-inline-end: 3px;
     gap: 58px;
   }
 

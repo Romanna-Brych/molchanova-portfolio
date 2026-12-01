@@ -13,24 +13,35 @@
   padding-block: 8px 48px;
 }
 
+.composition {
+  display: contents;
+}
+
 /* Identity */
 
 .identity {
   grid-area: identity;
 
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
+  align-items: flex-start;
+  gap: 12px;
   flex-wrap: wrap;
 }
 
 .name {
+  min-width: 152px;
   font-size: 14px;
+  color: var(--color-text-pure-black);
 }
 
 .role {
-  padding: 3px 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 151px;
+  max-width: 100%;
+  min-height: 24px;
+  padding: 3px 4px;
   border: 1px solid var(--color-vine);
   border-radius: 12px;
 
@@ -110,7 +121,6 @@
 
   display: flex;
   flex-direction: column;
-  align-items: stretch;
   gap: 12px;
   min-width: 0;
 }
@@ -125,7 +135,7 @@
   align-items: center;
   justify-content: center;
 
-  min-height: var(--control-min-height);
+  min-height: var(--button-min-height);
 
   font-size: var(--fs-button);
   font-weight: var(--fw-medium);
@@ -162,17 +172,34 @@
 
 @media (min-width: 768px) {
   .container {
-    grid-template-areas:
-      "identity"
-      "wordmark"
-      "portrait"
-      "copy";
-    gap: 16px;
+    grid-template-areas: "composition" "copy";
+    gap: 40px;
     padding-block: 24px 64px;
   }
 
+  .composition {
+    grid-area: composition;
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: 12px;
+    aspect-ratio: 704 / 406;
+    min-width: 0;
+  }
+
   .identity {
+    grid-area: auto;
+    align-items: center;
+    justify-content: space-between;
     padding-inline: 14px;
+  }
+
+  .wordmark {
+    grid-area: auto;
+  }
+
+  .name {
+    min-width: 0;
   }
 
   .name,
@@ -181,18 +208,21 @@
   }
 
   .role {
-    padding: 6px 48px;
+    width: 181px;
+    min-height: 30px;
+    padding: 7px 8px;
+    border-width: 0.5px;
+    border-radius: 13px;
   }
 
   .wordmarkText {
     display: block;
-    width: 100%;
     font-family: var(--font-fraunces);
-    /* Interpolate between the 704px tablet and 1376px desktop wordmark areas. */
-    font-size: clamp(106px, calc(14.732143cqi + 2.285714px), 205px);
+    /* Interpolate between the 704px tablet and 1354px desktop wordmark areas. */
+    font-size: clamp(106px, calc(106px + (100cqi - 704px) * 99 / 650), 205px);
     font-weight: var(--fw-bold);
     font-optical-sizing: auto;
-    line-height: 74%;
+    line-height: calc(78 / 106);
     letter-spacing: -0.03em;
     text-align: center;
     white-space: nowrap;
@@ -203,11 +233,12 @@
   }
 
   .portrait {
-    width: 53%;
-    max-width: 520px;
-    justify-self: end;
-    margin-block-start: -136px;
-    margin-inline-end: 10%;
+    grid-area: auto;
+    position: absolute;
+    top: 0;
+    right: 10.56%;
+    width: 52.93%;
+    max-width: none;
   }
 
   .copy {
@@ -215,21 +246,30 @@
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 32px;
     min-width: 0;
-    padding-block-start: 22px;
   }
 
   .title {
-    max-width: 650px;
+    width: 100%;
   }
 
   .description {
-    max-width: 650px;
+    width: 100%;
+    margin-block-start: 26px;
     font-size: var(--fs-body-large);
+    line-height: 1.36;
+  }
+
+  .cta {
+    padding-inline: 15px;
+  }
+
+  .projectsLink {
+    min-height: var(--control-min-height);
   }
 
   .actions {
+    margin-block-start: 32px;
     flex-direction: row;
     flex-wrap: wrap;
     align-items: center;
@@ -239,19 +279,18 @@
 
 @media (min-width: 1200px) {
   .container {
-    --wordmark-bleed: clamp(0px, calc(26.666667vw - 320px), 64px);
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    grid-template-areas:
-      "identity identity"
-      "wordmark wordmark"
-      "copy     portrait";
-    column-gap: 32px;
-    row-gap: 32px;
-    padding-block: 32px 64px;
+    --wordmark-bleed: clamp(0px, calc(17.5vw - 210px), 42px);
+    gap: 55px;
+    padding-block: 35px 94px;
+  }
+
+  .composition {
+    gap: 24px;
+    aspect-ratio: auto;
   }
 
   .identity {
-    padding-inline: 0;
+    padding-inline: 5.5px;
   }
 
   .wordmark {
@@ -265,43 +304,39 @@
   }
 
   .role {
+    width: 197px;
+    min-height: 58px;
     padding: 13px 15px;
+    border-width: 1px;
+    border-radius: var(--radius-button);
   }
 
+  /* Grow the copy from 420px at 1200px to 554px at 1440px. */
   .copy {
-    align-self: start;
-    padding-block-start: 40px;
-  }
-
-  .title {
-    max-width: 550px;
+    position: relative;
+    max-width: clamp(420px, calc(420px + (100vw - 1200px) * 134 / 240), 554px);
   }
 
   .description {
-    max-width: 520px;
+    max-width: 532px;
   }
 
   .portrait {
-    --portrait-extra-height: clamp(
-      0px,
-      calc((100vw - 1200px) * 94 / 240),
-      94px
-    );
-    width: calc(100% + var(--portrait-extra-height) * 842 / 726);
-    max-width: none;
-    margin: -210px 0 0;
-    align-self: start;
+    top: 55px;
+    right: 1.36%;
+    /* Leave room for copy at 1200px; reach the Figma bounds at 1440px. */
+    width: calc(64.17% - clamp(0px, calc((1440px - 100vw) * 5 / 18), 67px));
   }
 
   .actions {
-    margin-block-start: 24px;
+    margin-block-start: 56px;
   }
 }
 
 @media (min-width: 1440px) {
   .wordmarkText {
     font-size: 205px;
-    line-height: 73%;
+    line-height: calc(150 / 205);
   }
 }
 
