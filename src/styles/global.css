@@ -7,6 +7,8 @@ body {
   min-height: 100vh;
   font-family: var(--font-manrope);
   color: var(--color-text);
+  font-weight: var(--fw-regular);
+  font-size: var(--fs-body-medium);
   background-color: var(--color-background);
   position: relative;
   isolation: isolate;
@@ -29,6 +31,11 @@ body::before {
 
 #root {
   min-height: 100vh;
+}
+
+:where(:focus-visible) {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: var(--focus-ring-offset);
 }
 
 @media (prefers-reduced-motion: reduce) {

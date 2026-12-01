@@ -1,5 +1,6 @@
 import { useState } from "react";
 import Container from "../Container/Container";
+import CtaLink from "../CtaLink/CtaLink";
 import Icon from "../Icon/Icon";
 import styles from "./Header.module.css";
 
@@ -64,9 +65,9 @@ export default function Header() {
             ))}
           </ul>
 
-          <a href="#contact" className={styles.cta} onClick={closeMenu}>
+          <CtaLink href="#contact" className={styles.cta} onClick={closeMenu}>
             Обговорити проєкт
-          </a>
+          </CtaLink>
         </nav>
       </Container>
     </header>

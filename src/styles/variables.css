@@ -37,13 +37,13 @@
   --fs-nav-link: 22px;
 
   /* Heading typography */
-  --fs-heading-h1: 47px;
+  --fs-heading-hero: 32px;
   --fs-heading-h2: 49px;
   --fs-heading-projects: 63px;
-  --fs-heading-about: 60px;
+  --fs-heading-about: 38px;
 
   /* Form typography */
-  --fs-label: 22px;
+  --fs-label: 21px;
   --fs-hint: 14px;
   --fs-input: 14px;
   --fs-chip: 16px;
@@ -51,6 +51,17 @@
   /* Button typography */
   --fs-button: 22px;
   --fs-button-small: 14px;
+
+  /* Interactive elements */
+  --radius-button: 25px;
+  --control-min-height: 44px;
+  --button-min-height: 56px;
+  --transition-duration: 200ms;
+  --transition-easing: ease;
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+  --color-focus: var(--color-primary);
+  --color-primary-hover: var(--color-forest-ink);
 
   /* Layout */
   --container-max-width: 1440px;
@@ -61,20 +72,15 @@
 @media (min-width: 768px) {
   :root {
     --container-padding: 32px;
+    --fs-heading-hero: 47px;
+    --fs-heading-about: 60px;
+    --fs-label: 22px;
   }
 }
 
-/* Desktop */
-@media (min-width: 1440px) {
+/* Interpolate the outer spacing from tablet to desktop. */
+@media (min-width: 1024px) {
   :root {
-    --container-padding: 64px;
-  }
-}
-
-@media (max-width: 767px) {
-  :root {
-    --fs-heading-h1: 32px;
-    --fs-heading-about: 38px;
-    --fs-label: 21px;
+    --container-padding: clamp(32px, calc(7.692308vw - 46.769231px), 64px);
   }
 }

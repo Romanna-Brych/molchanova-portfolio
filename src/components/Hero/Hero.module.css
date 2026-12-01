@@ -1,0 +1,318 @@
+.container {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "identity"
+    "wordmark"
+    "title"
+    "description"
+    "portrait"
+    "actions";
+
+  gap: 24px;
+  padding-block: 8px 48px;
+}
+
+/* Identity */
+
+.identity {
+  grid-area: identity;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.name {
+  font-size: 14px;
+}
+
+.role {
+  padding: 3px 28px;
+  border: 1px solid var(--color-vine);
+  border-radius: 12px;
+
+  color: var(--color-vine);
+  font-size: 12px;
+  text-align: center;
+}
+
+/* Wordmark */
+
+.wordmark {
+  grid-area: wordmark;
+  position: relative;
+  z-index: 1;
+
+  width: 100%;
+  min-width: 0;
+  container-type: inline-size;
+  color: var(--color-forest-ink);
+}
+
+.wordmarkText {
+  display: none;
+}
+
+.wordmarkImage {
+  width: 100%;
+}
+
+/* Heading */
+
+.copy {
+  display: contents;
+}
+
+.title {
+  grid-area: title;
+
+  font-family: var(--font-playfair);
+  font-size: var(--fs-heading-hero);
+  font-weight: var(--fw-regular);
+  line-height: normal;
+}
+
+/* Description */
+
+.description {
+  grid-area: description;
+
+  font-size: var(--fs-body-medium);
+  font-weight: var(--fw-regular);
+  line-height: normal;
+}
+
+/* Portrait collage */
+
+.portrait {
+  grid-area: portrait;
+
+  display: block;
+  width: 100%;
+  max-width: 440px;
+  justify-self: center;
+  min-width: 0;
+
+  animation: portraitFadeIn 600ms ease both;
+}
+
+.portraitImage {
+  width: 100%;
+}
+
+/* Actions */
+
+.actions {
+  grid-area: actions;
+
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  min-width: 0;
+}
+
+.cta {
+  padding: 12px 16px;
+  line-height: normal;
+}
+
+.projectsLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: var(--control-min-height);
+
+  font-size: var(--fs-button);
+  font-weight: var(--fw-medium);
+  line-height: normal;
+  text-align: center;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+
+  transition: color var(--transition-duration) var(--transition-easing);
+}
+
+/* Interaction states */
+
+@media (hover: hover) {
+  .projectsLink:hover {
+    color: var(--color-vine);
+  }
+}
+
+/* Animation */
+
+@keyframes portraitFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* Tablet */
+
+@media (min-width: 768px) {
+  .container {
+    grid-template-areas:
+      "identity"
+      "wordmark"
+      "portrait"
+      "copy";
+    gap: 16px;
+    padding-block: 24px 64px;
+  }
+
+  .identity {
+    padding-inline: 14px;
+  }
+
+  .name,
+  .role {
+    font-size: 11px;
+  }
+
+  .role {
+    padding: 6px 48px;
+  }
+
+  .wordmarkText {
+    display: block;
+    width: 100%;
+    font-family: var(--font-fraunces);
+    /* Interpolate between the 704px tablet and 1376px desktop wordmark areas. */
+    font-size: clamp(106px, calc(14.732143cqi + 2.285714px), 205px);
+    font-weight: var(--fw-bold);
+    font-optical-sizing: auto;
+    line-height: 74%;
+    letter-spacing: -0.03em;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .wordmarkImage {
+    display: none;
+  }
+
+  .portrait {
+    width: 53%;
+    max-width: 520px;
+    justify-self: end;
+    margin-block-start: -136px;
+    margin-inline-end: 10%;
+  }
+
+  .copy {
+    grid-area: copy;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 32px;
+    min-width: 0;
+    padding-block-start: 22px;
+  }
+
+  .title {
+    max-width: 650px;
+  }
+
+  .description {
+    max-width: 650px;
+    font-size: var(--fs-body-large);
+  }
+
+  .actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 32px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .container {
+    --wordmark-bleed: clamp(0px, calc(26.666667vw - 320px), 64px);
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-areas:
+      "identity identity"
+      "wordmark wordmark"
+      "copy     portrait";
+    column-gap: 32px;
+    row-gap: 32px;
+    padding-block: 32px 64px;
+  }
+
+  .identity {
+    padding-inline: 0;
+  }
+
+  .wordmark {
+    width: calc(100% + var(--wordmark-bleed));
+    margin-inline: calc(var(--wordmark-bleed) / -2);
+  }
+
+  .name,
+  .role {
+    font-size: 22px;
+  }
+
+  .role {
+    padding: 13px 15px;
+  }
+
+  .copy {
+    align-self: start;
+    padding-block-start: 40px;
+  }
+
+  .title {
+    max-width: 550px;
+  }
+
+  .description {
+    max-width: 520px;
+  }
+
+  .portrait {
+    --portrait-extra-height: clamp(
+      0px,
+      calc((100vw - 1200px) * 94 / 240),
+      94px
+    );
+    width: calc(100% + var(--portrait-extra-height) * 842 / 726);
+    max-width: none;
+    margin: -210px 0 0;
+    align-self: start;
+  }
+
+  .actions {
+    margin-block-start: 24px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .wordmarkText {
+    font-size: 205px;
+    line-height: 73%;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .portrait {
+    animation: none;
+  }
+
+  .projectsLink {
+    transition: none;
+  }
+}

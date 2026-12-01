@@ -1,0 +1,25 @@
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--button-min-height);
+  border-radius: var(--radius-button);
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  font-size: var(--fs-button);
+  font-weight: var(--fw-medium);
+  text-align: center;
+  transition: background-color var(--transition-duration) var(--transition-easing);
+}
+
+@media (hover: hover) {
+  .cta:hover {
+    background-color: var(--color-primary-hover);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta {
+    transition: none;
+  }
+}

@@ -26,8 +26,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  width: var(--control-min-height);
+  height: var(--control-min-height);
   color: var(--color-forest-ink);
 }
 
@@ -58,24 +58,13 @@
   font-weight: var(--fw-regular);
   line-height: normal;
   color: #000;
-  transition: color 200ms ease;
+  transition: color var(--transition-duration) var(--transition-easing);
 }
 
 /* CTA */
 
 .cta {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 56px;
   padding: 12px 15px;
-  border-radius: 25px;
-  background-color: var(--color-primary);
-  color: var(--color-white);
-  font-size: var(--fs-nav-link);
-  font-weight: var(--fw-medium);
-  text-align: center;
-  transition: background-color 200ms ease;
 }
 
 /* Interaction states */
@@ -84,18 +73,6 @@
   .navLink:hover {
     color: var(--color-vine);
   }
-
-  .cta:hover {
-    background-color: var(--color-forest-ink);
-  }
-}
-
-.logo:focus-visible,
-.menuButton:focus-visible,
-.navLink:focus-visible,
-.cta:focus-visible {
-  outline: 2px solid var(--color-forest-primary);
-  outline-offset: 2px;
 }
 
 /* Tablet */
@@ -108,7 +85,6 @@
   }
 
   .logo {
-    font-weight: var(--fw-regular);
     font-size: 45px;
   }
 
@@ -152,8 +128,7 @@
 /* Accessibility */
 
 @media (prefers-reduced-motion: reduce) {
-  .navLink,
-  .cta {
+  .navLink {
     transition: none;
   }
 }
