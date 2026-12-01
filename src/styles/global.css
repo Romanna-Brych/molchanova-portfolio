@@ -10,6 +10,8 @@ body {
   background-color: var(--color-background);
   position: relative;
   isolation: isolate;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body::before {

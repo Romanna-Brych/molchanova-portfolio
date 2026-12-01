@@ -31,6 +31,9 @@ select {
 
 button {
   cursor: pointer;
+  border: none;
+  background: transparent;
+  padding: 0;
 }
 
 img,

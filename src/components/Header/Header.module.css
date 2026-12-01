@@ -1,0 +1,159 @@
+.header {
+  border-bottom: 1px solid var(--color-vine);
+}
+
+.container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 16px;
+}
+
+/* Logo */
+
+.logo {
+  font-family: var(--font-fraunces);
+  font-size: 32px;
+  font-weight: var(--fw-regular);
+  line-height: normal;
+  color: var(--color-black);
+}
+
+/* Mobile menu button */
+
+.menuButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  color: var(--color-forest-ink);
+}
+
+/* Navigation */
+
+.navigation {
+  display: none;
+  flex-direction: column;
+  width: 100%;
+  gap: 24px;
+  padding-top: 16px;
+}
+
+.navigationOpen {
+  display: flex;
+}
+
+.navList {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.navLink {
+  display: inline-flex;
+  align-items: center;
+  font-size: var(--fs-nav-link);
+  font-weight: var(--fw-regular);
+  line-height: normal;
+  color: #000;
+  transition: color 200ms ease;
+}
+
+/* CTA */
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 12px 15px;
+  border-radius: 25px;
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  font-size: var(--fs-nav-link);
+  font-weight: var(--fw-medium);
+  text-align: center;
+  transition: background-color 200ms ease;
+}
+
+/* Interaction states */
+
+@media (hover: hover) {
+  .navLink:hover {
+    color: var(--color-vine);
+  }
+
+  .cta:hover {
+    background-color: var(--color-forest-ink);
+  }
+}
+
+.logo:focus-visible,
+.menuButton:focus-visible,
+.navLink:focus-visible,
+.cta:focus-visible {
+  outline: 2px solid var(--color-forest-primary);
+  outline-offset: 2px;
+}
+
+/* Tablet */
+
+@media (min-width: 768px) {
+  .container {
+    flex-wrap: nowrap;
+    gap: 16px;
+    padding-block: 24px;
+  }
+
+  .logo {
+    font-weight: var(--fw-regular);
+    font-size: 45px;
+  }
+
+  .menuButton {
+    display: none;
+  }
+
+  .navigation {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    width: auto;
+    gap: 26px;
+    padding-top: 0;
+  }
+
+  .navList {
+    flex-direction: row;
+    align-items: center;
+    gap: 26px;
+  }
+
+  .navLink,
+  .cta {
+    white-space: nowrap;
+  }
+}
+
+/* Desktop */
+
+@media (min-width: 1440px) {
+  .navigation {
+    gap: 58px;
+  }
+
+  .navList {
+    gap: 34px;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .navLink,
+  .cta {
+    transition: none;
+  }
+}
