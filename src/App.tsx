@@ -1,5 +1,6 @@
 import Header from "./components/Header/Header";
 import Hero from "./components/Hero/Hero";
+import SelectedProjects from "./components/SelectedProjects/SelectedProjects";
 
 function App() {
   return (
@@ -8,6 +9,7 @@ function App() {
 
       <main>
         <Hero />
+        <SelectedProjects />
       </main>
     </>
   );
