@@ -1,0 +1,195 @@
+.container {
+  position: relative;
+  display: grid;
+  gap: 24px;
+  padding-block-end: 48px;
+}
+
+.decoration {
+  min-width: 0;
+  container-type: inline-size;
+  color: var(--color-forest-ink);
+  opacity: 0.12;
+  pointer-events: none;
+  user-select: none;
+}
+
+.decoration span {
+  display: block;
+  font-family: var(--font-playfair);
+  font-size: clamp(0px, 18cqi, 250px);
+  font-weight: var(--fw-black);
+  line-height: calc(4 / 3);
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.intro {
+  display: grid;
+  gap: 24px;
+  min-width: 0;
+}
+
+.title {
+  font-family: var(--font-playfair);
+  font-size: 32px;
+  font-weight: var(--fw-regular);
+  line-height: normal;
+}
+
+.introText,
+.description,
+.invitation {
+  font-size: var(--fs-body-medium);
+  line-height: 22px;
+}
+
+.list {
+  border-block-start: 0.5px solid #777a73;
+}
+
+.service {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  padding-block: 24px;
+  border-block-end: 0.5px solid #777a73;
+}
+
+.number,
+.serviceTitle {
+  font-size: var(--fs-body-large);
+  line-height: 34px;
+}
+
+.number {
+  opacity: 0.64;
+}
+
+.serviceTitle {
+  min-width: 0;
+  font-weight: var(--fw-medium);
+  text-wrap: balance;
+}
+
+.description {
+  min-width: 0;
+}
+
+.footer {
+  display: grid;
+  gap: 24px;
+}
+
+.invitation {
+  font-weight: var(--fw-medium);
+}
+
+.cta {
+  padding: 13px 15px;
+  line-height: 30px;
+}
+
+@media (min-width: 768px) {
+  .container,
+  .intro,
+  .footer {
+    gap: 32px;
+  }
+
+  .container {
+    padding-block-end: 64px;
+  }
+
+  .title {
+    font-size: var(--fs-heading-h2);
+  }
+
+  .introText,
+  .invitation {
+    font-size: var(--fs-body-large);
+    line-height: 34px;
+  }
+
+  .service {
+    grid-template-columns: 42px minmax(0, 1fr);
+    grid-template-areas: "number title" "number description";
+    gap: 14px 24px;
+    padding-block: 24px 23px;
+  }
+
+  .number {
+    grid-area: number;
+    font-size: 34px;
+    line-height: 46px;
+  }
+
+  .serviceTitle {
+    grid-area: title;
+  }
+
+  .description {
+    grid-area: description;
+    font-size: var(--fs-body-default);
+    line-height: 27px;
+  }
+
+  .footer {
+    justify-items: center;
+  }
+
+  .invitation {
+    max-width: 554px;
+    text-align: center;
+  }
+}
+
+@media (min-width: 1200px) {
+  .container {
+    gap: 10px;
+    padding-block: 204px 64px;
+  }
+
+  /* The desktop word overlaps the introduction, independently of text flow. */
+  .decoration {
+    position: absolute;
+    top: -39px;
+    inset-inline: 30px;
+  }
+
+  .intro {
+    gap: 24px;
+    margin-inline-start: 8px;
+  }
+
+  .title {
+    max-width: 754px;
+  }
+
+  .introText {
+    max-width: 664px;
+  }
+
+  .service {
+    grid-template-columns: 88px minmax(0, 1fr) minmax(0, 412px);
+    grid-template-areas: "number title description";
+    align-items: center;
+    gap: 24px;
+    min-height: 158px;
+    padding-block: 24px 25px;
+    padding-inline-end: clamp(0px, calc((100vw - 1200px) * 7 / 15), 112px);
+  }
+
+  .service:nth-child(4) {
+    min-height: 147px;
+  }
+
+  .footer {
+    gap: 100px;
+    margin-block-start: 70px;
+  }
+
+  .invitation {
+    max-width: 917px;
+  }
+}
