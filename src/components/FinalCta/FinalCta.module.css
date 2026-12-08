@@ -83,7 +83,8 @@
 
 .formTitle {
   padding-block-end: 16px;
-  border-block-end: 1px solid color-mix(in srgb, var(--color-vine) 50%, transparent);
+  border-block-end: 1px solid
+    color-mix(in srgb, var(--color-vine) 50%, transparent);
   font-family: var(--font-playfair);
   font-size: 32px;
   font-weight: var(--fw-medium);

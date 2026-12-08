@@ -1,0 +1,155 @@
+.footer {
+  background-color: var(--color-background);
+}
+
+.container {
+  display: grid;
+  justify-items: center;
+  align-items: center;
+  gap: 24px;
+  padding-block: 32px;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  min-width: var(--control-min-height);
+  min-height: var(--control-min-height);
+  font-family: var(--font-fraunces);
+  font-size: 32px;
+  font-weight: var(--fw-regular);
+  line-height: normal;
+  color: var(--color-text-pure-black);
+}
+
+.socials {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding-block: 1px;
+  color: var(--color-forest-ink);
+}
+
+.socialLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--control-min-height);
+  min-height: var(--control-min-height);
+}
+
+.socialLink[data-platform="linkedin"] .socialIcon {
+  width: 23px;
+  height: 23px;
+}
+
+.socialLink[data-platform="telegram"] .socialIcon {
+  width: 24px;
+  height: 21px;
+}
+
+.copyright {
+  font-size: var(--fs-body-medium);
+  font-weight: var(--fw-regular);
+  line-height: 22px;
+  text-align: center;
+  color: var(--color-text-pure-black);
+}
+
+.backToTop {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: var(--control-min-height);
+  font-size: var(--fs-body-small);
+  font-weight: var(--fw-medium);
+  line-height: normal;
+  color: var(--color-text);
+}
+
+@media (width < 768px) {
+  .logo {
+    margin-block: calc((39px - var(--control-min-height)) / 2);
+  }
+
+  .backToTop {
+    margin-block: calc((25px - var(--control-min-height)) / 2);
+    line-height: 25px;
+  }
+}
+
+/* Tablet */
+@media (min-width: 768px) {
+  .container {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    grid-template-areas:
+      "logo socials top"
+      "logo copyright top";
+    gap: 16px 24px;
+    padding-block: 32px;
+  }
+
+  .logo {
+    grid-area: logo;
+    justify-self: start;
+    font-size: 45px;
+  }
+
+  .socials {
+    grid-area: socials;
+  }
+
+  .copyright {
+    grid-area: copyright;
+  }
+
+  .backToTop {
+    grid-area: top;
+    justify-self: end;
+  }
+}
+
+/* Desktop */
+@media (min-width: 1200px) {
+  .container {
+    row-gap: 14px;
+    padding-block: 16px 23px;
+  }
+
+  .logo {
+    align-self: start;
+    margin-block-start: 19px;
+  }
+
+  .backToTop {
+    align-self: start;
+    margin-block-start: 22px;
+  }
+
+  .socials {
+    gap: 0;
+    padding-block: 0;
+  }
+
+  .socialIcon {
+    width: 26px;
+    height: 26px;
+  }
+
+  /* Align the visible symbols, accounting for whitespace in their viewBoxes. */
+  .socialLink[data-platform="behance"] .socialIcon {
+    translate: 0 2px;
+  }
+
+  .socialLink[data-platform="linkedin"] .socialIcon {
+    width: 20px;
+    height: 20px;
+  }
+
+  .socialLink[data-platform="telegram"] .socialIcon {
+    width: 23px;
+    height: 20px;
+    translate: 0 1px;
+  }
+}

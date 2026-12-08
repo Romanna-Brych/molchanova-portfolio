@@ -5,6 +5,7 @@ import Services from "./components/Services/Services";
 import Process from "./components/Process/Process";
 import About from "./components/About/About";
 import FinalCta from "./components/FinalCta/FinalCta";
+import Footer from "./components/Footer/Footer";
 
 function App() {
   return (
@@ -19,6 +20,7 @@ function App() {
         <About />
         <FinalCta />
       </main>
+      <Footer />
     </>
   );
 }
