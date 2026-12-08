@@ -58,8 +58,13 @@ export default function Header() {
           <ul className={styles.navList}>
             {navLinks.map(({ href, label }) => (
               <li key={href}>
-                <a href={href} className={styles.navLink} onClick={closeMenu}>
-                  {label}
+                <a
+                  href={href}
+                  className={styles.navLink}
+                  data-label={label}
+                  onClick={closeMenu}
+                >
+                  <span>{label}</span>
                 </a>
               </li>
             ))}

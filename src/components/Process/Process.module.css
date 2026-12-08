@@ -41,11 +41,22 @@
 
 .numberClip[data-reveal="pending"] .number {
   opacity: 0;
-  transform: translateY(16px);
+  transform: translateY(24px);
 }
 
 .numberClip[data-reveal="visible"] .number {
-  transition: opacity 500ms ease, transform 500ms ease;
+  transform: translateY(0);
+  transition-property: opacity, transform;
+  transition-duration: 700ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.phase:nth-child(2) .numberClip[data-reveal="visible"] .number {
+  transition-delay: 250ms;
+}
+
+.phase:nth-child(3) .numberClip[data-reveal="visible"] .number {
+  transition-delay: 500ms;
 }
 
 .rule {
@@ -207,7 +218,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .numberClip[data-reveal] .number {
+  .phase:nth-child(n) .numberClip[data-reveal] .number {
     opacity: 0.7;
     transform: none;
     transition: none;
