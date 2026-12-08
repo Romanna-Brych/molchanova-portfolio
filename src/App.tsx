@@ -4,6 +4,7 @@ import SelectedProjects from "./components/SelectedProjects/SelectedProjects";
 import Services from "./components/Services/Services";
 import Process from "./components/Process/Process";
 import About from "./components/About/About";
+import FinalCta from "./components/FinalCta/FinalCta";
 
 function App() {
   return (
@@ -16,6 +17,7 @@ function App() {
         <Services />
         <Process />
         <About />
+        <FinalCta />
       </main>
     </>
   );

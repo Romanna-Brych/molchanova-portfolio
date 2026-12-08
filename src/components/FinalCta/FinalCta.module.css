@@ -1,0 +1,378 @@
+.container {
+  padding-inline: 8px;
+}
+
+.card {
+  display: grid;
+  min-width: 0;
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-button);
+  overflow: hidden;
+}
+
+.invitation {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+  padding: 32px 24px 20px;
+  background-color: var(--color-forest-ink);
+  color: var(--color-paper);
+}
+
+.invitation::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: url("../../assets/images/textures/paper-texture.webp");
+  background-size: cover;
+  background-repeat: no-repeat;
+  opacity: 0.03;
+  pointer-events: none;
+}
+
+.title {
+  font-family: var(--font-playfair);
+  font-size: 32px;
+  font-weight: var(--fw-regular);
+  line-height: normal;
+  text-wrap: balance;
+}
+
+.title em {
+  display: block;
+  margin-block-start: 16px;
+  text-align: center;
+}
+
+.description {
+  font-size: var(--fs-body-medium);
+  line-height: 1.4;
+}
+
+.contacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin-block-start: auto;
+  color: var(--color-gold);
+  font-size: var(--fs-body-medium);
+}
+
+.contacts a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--control-min-height);
+}
+
+.contacts a:focus-visible {
+  outline-color: var(--color-gold);
+}
+
+.form {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+  min-width: 0;
+  padding: 16px 7px 8px;
+}
+
+.formTitle {
+  padding-block-end: 16px;
+  border-block-end: 1px solid color-mix(in srgb, var(--color-vine) 50%, transparent);
+  font-family: var(--font-playfair);
+  font-size: 32px;
+  font-weight: var(--fw-medium);
+  line-height: normal;
+}
+
+.projectTypes {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  padding: 0;
+  font-size: var(--fs-label);
+  font-weight: var(--fw-medium);
+  line-height: normal;
+}
+
+.hint {
+  color: var(--color-vine);
+  font-size: var(--fs-hint);
+  font-weight: var(--fw-regular);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block-start: 16px;
+}
+
+.chip {
+  position: relative;
+  display: inline-flex;
+  cursor: pointer;
+}
+
+.chip input,
+.hiddenInput {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.chip span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 14px;
+  border: 1px solid var(--color-vine);
+  border-radius: var(--radius-button);
+  color: var(--color-vine);
+  font-size: var(--fs-chip);
+  line-height: normal;
+}
+
+.chip input:checked + span {
+  background-color: var(--color-vine);
+  color: var(--color-white);
+}
+
+.chip input:focus-visible + span,
+.attachment:has(input:focus-visible) {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.field {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+.input,
+.descriptionField {
+  width: 100%;
+  min-width: 0;
+  border: 0.5px solid var(--color-vine-dark);
+  border-radius: 8px;
+  background: transparent;
+}
+
+.input,
+.textarea {
+  color: var(--color-text);
+  font-size: var(--fs-input);
+  line-height: normal;
+}
+
+.input {
+  min-height: 50px;
+  padding: 15px 11px;
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: var(--color-vine);
+  opacity: 1;
+}
+
+.descriptionField {
+  display: grid;
+  gap: 22px;
+  min-height: 97px;
+  padding: 15px 11px 7px;
+}
+
+.textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  resize: vertical;
+}
+
+.attachment {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-self: end;
+  gap: 10px;
+  max-width: 100%;
+  padding: 7px 15px;
+  border: 0.5px solid var(--color-forest-ink);
+  border-radius: var(--radius-button);
+  color: var(--color-forest-ink);
+  font-size: var(--fs-hint);
+  line-height: normal;
+  cursor: pointer;
+}
+
+.submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--button-min-height);
+  padding: 13px 24px;
+  border-radius: var(--radius-button);
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  font-size: var(--fs-button);
+  font-weight: var(--fw-medium);
+  line-height: normal;
+}
+
+@media (hover: hover) {
+  .submit:hover {
+    background-color: var(--color-primary-hover);
+  }
+
+  .chip:hover span {
+    border-color: var(--color-vine-dark);
+  }
+}
+
+/* Mobile */
+@media (width < 768px) {
+  .invitation {
+    gap: 24px;
+    margin: -1px -1px 0;
+    padding: 40px 16px;
+  }
+
+  .title {
+    text-align: center;
+  }
+
+  .title em {
+    margin-block-start: 24px;
+  }
+
+  .description {
+    line-height: 22px;
+  }
+
+  .contacts {
+    column-gap: 16px;
+    line-height: 22px;
+  }
+}
+
+@media (width < 1200px) {
+  .contacts a {
+    /* Keep a 44px hit area around the 22px visual contact row. */
+    margin-block: calc((22px - var(--control-min-height)) / 2);
+  }
+}
+
+/* Tablet */
+@media (min-width: 768px) {
+  .invitation {
+    padding: 48px;
+    gap: 32px;
+  }
+
+  .title {
+    font-size: var(--fs-heading-h2);
+  }
+
+  .description {
+    max-width: 497px;
+    font-size: var(--fs-body-default);
+  }
+
+  .form {
+    padding: 24px 32px;
+  }
+}
+
+@media (768px <= width < 1200px) {
+  .container {
+    padding-inline: 16px;
+    padding-block-end: 64px;
+  }
+
+  .invitation {
+    padding: 64px 48px 40px;
+    gap: 48px;
+  }
+
+  .title {
+    text-align: center;
+  }
+
+  .description {
+    max-width: none;
+    line-height: normal;
+  }
+
+  .contacts {
+    line-height: 22px;
+    column-gap: 32px;
+  }
+
+  .form {
+    padding-inline: 16px;
+  }
+}
+
+/* Desktop */
+@media (min-width: 1200px) {
+  .card {
+    grid-template-columns: minmax(0, 686fr) minmax(0, 735fr);
+  }
+
+  .invitation {
+    gap: 0;
+    padding: 122px 68px 20px;
+  }
+
+  .title em {
+    margin-block-start: 18px;
+    text-align: left;
+    margin-inline-start: 113px;
+  }
+
+  .description {
+    margin-block-start: 105px;
+    line-height: normal;
+  }
+
+  .contacts {
+    column-gap: 28px;
+    margin-block-start: 71px;
+    line-height: normal;
+  }
+
+  .form {
+    padding: 28px 31px 28px 14px;
+  }
+
+  .formTitle {
+    padding-block-end: 20px;
+  }
+
+  .chips {
+    gap: 5px;
+    margin-block-start: 15px;
+  }
+}
